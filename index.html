@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conexão Segura | Combate ao Cyberbullying</title>
+
+    <meta name="description"
+          content="Portal educativo sobre cyberbullying, prevenção, conscientização, legislação e canais de ajuda.">
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7ff;
+            color: #172033;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* =========================================================
+           ACESSIBILIDADE
+        ========================================================= */
+
+        .skip-link {
+            position: fixed;
+            left: 20px;
+            top: -100px;
+            background: #fff;
+            color: #111;
+            padding: 12px 18px;
+            border-radius: 8px;
+            z-index: 9999;
+            font-weight: bold;
+        }
+
+        .skip-link:focus {
+            top: 20px;
+        }
+
+        :focus-visible {
+            outline: 3px solid #00d4ff;
+            outline-offset: 4px;
+        }
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(8, 12, 35, 0.82);
+            backdrop-filter: blur(16px);
+
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+
+            padding: 16px 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: white;
+            text-decoration: none;
+
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #6c63ff,
+                #00d4ff
+            );
+
+            box-shadow: 0 0 25px rgba(108,99,255,.45);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: .85;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: #61e7ff;
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 100vh;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(108,99,255,.35),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(0,212,255,.2),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #070b24,
+                    #111842,
+                    #080c25
+                );
+
+            color: white;
+
+            padding: 130px 25px 80px;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,.03) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,.03) 1px,
+                    transparent 1px
+                );
+
+            background-size: 50px 50px;
+
+            mask-image: linear-gradient(
+                to bottom,
+                black,
+                transparent
+            );
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+
+            align-items: center;
+
+            gap: 60px;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 15px;
+
+            border-radius: 50px;
+
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.15);
+
+            color: #7eefff;
+
+            font-size: .85rem;
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: .95;
+
+            letter-spacing: -4px;
+
+            margin-bottom: 25px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #ffffff,
+                #72e9ff,
+                #8f7cff
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+
+            color: #cbd2ee;
+
+            font-size: 1.15rem;
+
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 14px 22px;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            font-weight: 800;
+
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                #6c63ff,
+                #00bde8
+            );
+
+            color: white;
+
+            box-shadow:
+                0 10px 30px rgba(70,100,255,.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 15px 40px rgba(70,100,255,.5);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,.25);
+            color: white;
+            background: rgba(255,255,255,.05);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,.12);
+            transform: translateY(-3px);
+        }
+
+        /* =========================================================
+           HERO CARD
+        ========================================================= */
+
+        .hero-visual {
+            position: relative;
+
+            display: flex;
+            justify-content: center;
+
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .phone-card {
+            width: 310px;
+
+            padding: 12px;
+
+            border-radius: 35px;
+
+            background: linear-gradient(
+                145deg,
+                #252d63,
+                #0c102e
+            );
+
+            border: 1px solid rgba(255,255,255,.2);
+
+            box-shadow:
+                0 40px 100px rgba(0,0,0,.45),
+                0 0 70px rgba(108,99,255,.25);
+
+            transform: rotate(4deg);
+        }
+
+        .phone-card img {
+            width: 100%;
+            height: 480px;
+
+            object-fit: cover;
+
+            border-radius: 25px;
+        }
+
+        .floating-message {
+            position: absolute;
+
+            padding: 12px 18px;
+
+            border-radius: 14px;
+
+            background: white;
+            color: #171b34;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,.25);
+
+            font-weight: bold;
+
+            animation: floatSmall 4s ease-in-out infinite;
+        }
+
+        .message-one {
+            top: 20%;
+            left: -20px;
+        }
+
+        .message-two {
+            bottom: 20%;
+            right: -30px;
+
+            animation-delay: 1s;
+        }
+
+        /* =========================================================
+           SECTIONS
+        ========================================================= */
+
+        section {
+            padding: 100px 25px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 50px;
+        }
+
+        .eyebrow {
+            color: #655cff;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: .8rem;
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: #667085;
+        }
+
+        /* =========================================================
+           DEFINITION
+        ========================================================= */
+
+        .definition {
+            background: #fff;
+        }
+
+        .definition-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .definition-image {
+            position: relative;
+        }
+
+        .definition-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+
+            border-radius: 25px;
+
+            box-shadow: 0 25px 70px rgba(31,41,80,.18);
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+
+            padding: 12px 18px;
+
+            background: rgba(8,12,35,.85);
+            color: white;
+
+            border-radius: 12px;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .definition-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .definition-text p {
+            color: #596579;
+            margin-bottom: 20px;
+        }
+
+        /* =========================================================
+           CARDS
+        ========================================================= */
+
+        .cards-section {
+            background: #f5f7ff;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .info-card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 22px;
+
+            border: 1px solid #e7eaf4;
+
+            transition:
+                transform .35s,
+                box-shadow .35s,
+                border-color .35s;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 120px;
+            height: 120px;
+
+            border-radius: 50%;
+
+            background: #7068ff;
+
+            opacity: .08;
+
+            top: -50px;
+            right: -50px;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+
+            border-color: #cbd0ff;
+
+            box-shadow:
+                0 25px 60px rgba(47,58,110,.12);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 16px;
+
+            background: #eef0ff;
+
+            font-size: 1.5rem;
+
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: #697386;
+        }
+
+        /* =========================================================
+           IMPACTOS
+        ========================================================= */
+
+        .impact-section {
+            background: #080c25;
+            color: white;
+        }
+
+        .impact-section .section-heading p {
+            color: #aeb6d1;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .impact-card {
+            padding: 30px;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,.06);
+
+            border: 1px solid rgba(255,255,255,.1);
+
+            transition: .3s;
+        }
+
+        .impact-card:hover {
+            background: rgba(255,255,255,.1);
+            transform: translateY(-7px);
+        }
+
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+
+            background: linear-gradient(
+                90deg,
+                #71e8ff,
+                #8f7cff
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .impact-card p {
+            color: #b5bdd5;
+            margin-top: 8px;
+        }
+
+        /* =========================================================
+           COMO AGIR
+        ========================================================= */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            padding: 28px;
+
+            border-radius: 20px;
+
+            background: white;
+
+            border: 1px solid #e6e9f2;
+
+            transition: .3s;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(30,40,80,.1);
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 900;
+
+            color: #6b63ff;
+
+            opacity: .25;
+
+            line-height: 1;
+
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #697386;
+        }
+
+        /* =========================================================
+           LEGISLAÇÃO
+        ========================================================= */
+
+        .law {
+            background:
+                linear-gradient(
+                    135deg,
+                    #eeeeff,
+                    #f8fbff
+                );
+        }
+
+        .law-box {
+            display: grid;
+            grid-template-columns: .7fr 1.3fr;
+
+            background: white;
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            box-shadow: 0 25px 70px rgba(50,60,110,.12);
+        }
+
+        .law-highlight {
+            padding: 50px;
+
+            background: linear-gradient(
+                145deg,
+                #5c54e8,
+                #252a72
+            );
+
+            color: white;
+        }
+
+        .law-highlight .big {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+            margin: 20px 0;
+        }
+
+        .law-highlight p {
+            color: #d9dcff;
+        }
+
+        .law-content {
+            padding: 50px;
+        }
+
+        .law-content h3 {
+            margin-bottom: 15px;
+        }
+
+        .law-content p {
+            color: #5e687b;
+            margin-bottom: 20px;
+        }
+
+        .law-list {
+            list-style: none;
+        }
+
+        .law-list li {
+            padding: 12px 0;
+
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .law-list li::before {
+            content: "✓";
+
+            color: #5e58e8;
+
+            font-weight: bold;
+
+            margin-right: 10px;
+        }
+
+        /* =========================================================
+           AJUDA
+        ========================================================= */
+
+        .help {
+            background: #fff;
+        }
+
+        .help-box {
+            position: relative;
+
+            padding: 60px;
+
+            border-radius: 30px;
+
+            background:
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(0,212,255,.25),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #11163e,
+                    #28215f
+                );
+
+            color: white;
+
+            overflow: hidden;
+        }
+
+        .help-box h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+
+            max-width: 700px;
+
+            margin-bottom: 15px;
+        }
+
+        .help-box > p {
+            max-width: 700px;
+
+            color: #c8cce5;
+
+            margin-bottom: 30px;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .help-card {
+            padding: 22px;
+
+            border-radius: 16px;
+
+            background: rgba(255,255,255,.08);
+
+            border: 1px solid rgba(255,255,255,.1);
+        }
+
+        .help-card strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .help-card span {
+            color: #c7cce3;
+            font-size: .9rem;
+        }
+
+        /* =========================================================
+           REFERÊNCIAS
+        ========================================================= */
+
+        .references {
+            background: #f5f7ff;
+        }
+
+        .references ol {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .references li {
+            margin-bottom: 15px;
+            color: #657084;
+        }
+
+        .references a {
+            color: #5149d8;
+            font-weight: bold;
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            background: #070a20;
+            color: #8f96b3;
+
+            padding: 40px 25px;
+
+            text-align: center;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* =========================================================
+           BOTÃO TOPO
+        ========================================================= */
+
+        #topButton {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            width: 50px;
+            height: 50px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: #6159ec;
+            color: white;
+
+            font-size: 1.2rem;
+
+            cursor: pointer;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateY(20px);
+
+            transition: .3s;
+
+            z-index: 999;
+        }
+
+        #topButton.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #topButton:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(80,70,220,.4);
+        }
+
+        /* =========================================================
+           ANIMAÇÕES
+        ========================================================= */
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes float {
+
+            0%, 100% {
+                transform: translateY(0) rotate(4deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(4deg);
+            }
+
+        }
+
+        @keyframes floatSmall {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+
+            transition:
+                opacity .8s ease,
+                transform .8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           RESPONSIVIDADE
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-container,
+            .definition-grid,
+            .law-box {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .help-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                margin-top: 30px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            section {
+                padding: 70px 20px;
+            }
+
+            .hero {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .cards-grid,
+            .impact-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .phone-card {
+                width: 250px;
+            }
+
+            .phone-card img {
+                height: 390px;
+            }
+
+            .message-one {
+                left: -5px;
+            }
+
+            .message-two {
+                right: -5px;
+            }
+
+            .law-highlight,
+            .law-content,
+            .help-box {
+                padding: 35px 25px;
+            }
+
+        }
+
+        /* =========================================================
+           REDUÇÃO DE MOVIMENTO
+        ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<a href="#conteudo" class="skip-link">
+    Pular para o conteúdo
+</a>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="#" class="logo">
+
+            <span class="logo-icon">
+                🛡️
+            </span>
+
+            Conexão Segura
+
+        </a>
+
+        <nav aria-label="Navegação principal">
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#conceito">O que é</a>
+                </li>
+
+                <li>
+                    <a href="#impactos">Impactos</a>
+                </li>
+
+                <li>
+                    <a href="#prevencao">Prevenção</a>
+                </li>
+
+                <li>
+                    <a href="#leis">Leis</a>
+                </li>
+
+                <li>
+                    <a href="#ajuda">Ajuda</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <span class="badge">
+                ● EDUCAÇÃO • RESPEITO • SEGURANÇA DIGITAL
+            </span>
+
+            <h1>
+                A internet
+                <span class="gradient-text">
+                    também precisa
+                </span>
+                de respeito.
+            </h1>
+
+            <p>
+                O cyberbullying pode acontecer em redes sociais,
+                aplicativos, jogos e grupos de mensagens. Informar,
+                acolher e agir são passos fundamentais para construir
+                um ambiente digital mais seguro.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#conceito" class="btn btn-primary">
+                    Entender o problema →
+                </a>
+
+                <a href="#ajuda" class="btn btn-outline">
+                    Preciso de ajuda
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="phone-card">
+
+                <img
+                    src="https://img.magnific.com/free-vector/cyber-bullying-illustration-theme_23-2148600811.jpg?q=80&semt=ais_hybrid&w=740"
+                    alt="Ilustração representando uma jovem sofrendo cyberbullying"
+                >
+
+            </div>
+
+            <div class="floating-message message-one">
+                💬 Palavras também machucam.
+            </div>
+
+            <div class="floating-message message-two">
+                🛡️ Denuncie. Bloqueie. Procure ajuda.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<main id="conteudo">
+
+
+<!-- =========================================================
+     CONCEITO
+========================================================= -->
+
+<section class="definition" id="conceito">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">
+                01 • Entenda
+            </div>
+
+            <h2>
+                O que é cyberbullying?
+            </h2>
+
+            <p>
+                Antes de combater um problema, precisamos entender
+                como ele acontece.
+            </p>
+
+        </div>
+
+
+        <div class="definition-grid">
+
+            <div class="definition-image reveal">
+
+                <img
+                    src="https://www.banbridgeacademy.org.uk/wp-content/uploads/2023/06/reim.jpg"
+                    alt="Alunos participando de uma apresentação escolar sobre cyberbullying"
+                >
+
+                <div class="image-label">
+                    🎓 A escola também é parte da solução.
+                </div>
+
+            </div>
+
+
+            <div class="definition-text reveal">
+
+                <h3>
+                    Violência que ultrapassa a tela.
+                </h3>
+
+                <p>
+                    Cyberbullying é uma forma de intimidação,
+                    humilhação, ameaça ou agressão realizada
+                    por meio de tecnologias digitais.
+                </p>
+
+                <p>
+                    Ele pode aparecer em comentários, mensagens,
+                    grupos, redes sociais, vídeos, imagens,
+                    jogos online ou outras plataformas digitais.
+                </p>
+
+                <p>
+                    Diferentemente de uma simples discussão,
+                    o bullying envolve uma ação intencional e
+                    repetitiva de intimidação ou humilhação.
+                </p>
+
+                <a href="#prevencao" class="btn btn-primary">
+                    Como prevenir →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CAUSAS
+========================================================= -->
+
+<section class="cards-section">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">
+                02 • Por que acontece?
+            </div>
+
+            <h2>
+                O que pode favorecer o cyberbullying?
+            </h2>
+
+            <p>
+                A tecnologia não causa o bullying sozinha.
+                Comportamentos sociais e a forma como as pessoas
+                utilizam as plataformas podem contribuir para o problema.
+            </p>
+
+        </div>
+
+
+        <div class="cards-grid">
+
+            <article class="info-card reveal">
+
+                <div class="card-icon">
+                    🕶️
+                </div>
+
+                <h3>
+                    Sensação de anonimato
+                </h3>
+
+                <p>
+                    Algumas pessoas acreditam que estar atrás de uma
+                    tela impede que suas ações tenham consequências.
+                </p>
+
+            </article>
+
+
+            <article class="info-card reveal">
+
+                <div class="card-icon">
+                    💬
+                </div>
+
+                <h3>
+                    Falta de empatia
+                </h3>
+
+                <p>
+                    A ausência do contato presencial pode fazer com
+                    que algumas pessoas não percebam imediatamente
+                    o impacto de suas palavras.
+                </p>
+
+            </article>
+
+
+            <article class="info-card reveal">
+
+                <div class="card-icon">
+                    👥
+                </div>
+
+                <h3>
+                    Pressão do grupo
+                </h3>
+
+                <p>
+                    Curtidas, compartilhamentos e a busca por
+                    popularidade podem incentivar comportamentos
+                    prejudiciais.
+                </p>
+
+            </article>
+
+
+            <article class="info-card reveal">
+
+                <div class="card-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Grande alcance
+                </h3>
+
+                <p>
+                    Uma mensagem ofensiva pode ser compartilhada
+                    rapidamente e alcançar muitas pessoas.
+                </p>
+
+            </article>
+
+
+            <article class="info-card reveal">
+
+                <div class="card-icon">
+                    🔁
+                </div>
+
+                <h3>
+                    Repetição
+                </h3>
+
+                <p>
+                    Conteúdos ofensivos podem continuar circulando
+                    mesmo depois de publicados originalmente.
+                </p>
+
+            </article>
+
+
+            <article class="info-card reveal">
+
+                <div class="card-icon">
+                    🎮
+                </div>
+
+                <h3>
+                    Ambientes digitais
+                </h3>
+
+                <p>
+                    O problema pode aparecer em redes sociais,
+                    aplicativos, comunidades e jogos online.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     IMPACTOS
+========================================================= -->
+
+<section class="impact-section" id="impactos">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">
+                03 • Impactos
+            </div>
+
+            <h2>
+                O que o cyberbullying pode causar?
+            </h2>
+
+            <p>
+                As consequências podem ultrapassar o ambiente virtual
+                e afetar a rotina escolar, social e familiar.
+            </p>
+
+        </div>
+
+
+        <div class="impact-grid">
+
+            <article class="impact-card reveal">
+
+                <div class="impact-number">
+                    01
+                </div>
+
+                <h3>
+                    Isolamento
+                </h3>
+
+                <p>
+                    A pessoa pode começar a evitar colegas,
+                    redes sociais ou atividades que antes gostava.
+                </p>
+
+            </article>
+
+
+            <article class="impact-card reveal">
+
+                <div class="impact-number">
+                    02
+                </div>
+
+                <h3>
+                    Sofrimento emocional
+                </h3>
+
+                <p>
+                    Ataques constantes podem afetar a autoestima
+                    e o bem-estar da vítima.
+                </p>
+
+            </article>
+
+
+            <article class="impact-card reveal">
+
+                <div class="impact-number">
+                    03
+                </div>
+
+                <h3>
+                    Dificuldades escolares
+                </h3>
+
+                <p>
+                    A preocupação com as agressões pode prejudicar
+                    concentração e participação na escola.
+                </p>
+
+            </article>
+
+
+            <article class="impact-card reveal">
+
+                <div class="impact-number">
+                    04
+                </div>
+
+                <h3>
+                    Medo de denunciar
+                </h3>
+
+                <p>
+                    Vergonha ou receio de retaliação podem fazer
+                    a vítima permanecer em silêncio.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PREVENÇÃO
+========================================================= -->
+
+<section id="prevencao">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">
+                04 • Ação
+            </div>
+
+            <h2>
+                O que fazer diante do cyberbullying?
+            </h2>
+
+            <p>
+                Não é necessário enfrentar uma situação de violência
+                digital sozinho.
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+            <article class="step reveal">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <h3>
+                    Não responda com agressão
+                </h3>
+
+                <p>
+                    Evite transformar a situação em uma sequência
+                    de ataques. Preserve sua segurança.
+                </p>
+
+            </article>
+
+
+            <article class="step reveal">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <h3>
+                    Guarde as evidências
+                </h3>
+
+                <p>
+                    Salve prints, mensagens, links e outras
+                    informações relacionadas aos ataques.
+                </p>
+
+            </article>
+
+
+            <article class="step reveal">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <h3>
+                    Bloqueie e denuncie
+                </h3>
+
+                <p>
+                    Utilize as ferramentas de denúncia e bloqueio
+                    oferecidas pelas plataformas.
+                </p>
+
+            </article>
+
+
+            <article class="step reveal">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <h3>
+                    Procure alguém de confiança
+                </h3>
+
+                <p>
+                    Converse com familiares, professores,
+                    coordenação ou outro adulto responsável.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     LEGISLAÇÃO
+========================================================= -->
+
+<section class="law" id="leis">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">
+                05 • Legislação
+            </div>
+
+            <h2>
+                Cyberbullying também é uma questão de responsabilidade.
+            </h2>
+
+            <p>
+                No Brasil, a legislação passou a tratar
+                especificamente da intimidação sistemática virtual.
+            </p>
+
+        </div>
+
+
+        <div class="law-box reveal">
+
+            <div class="law-highlight">
+
+                <span>
+                    LEI Nº 14.811/2024
+                </span>
+
+                <div class="big">
+                    2–4
+                </div>
+
+                <h3>
+                    anos de reclusão
+                </h3>
+
+                <p>
+                    Além de multa, quando a conduta não constituir
+                    crime mais grave.
+                </p>
+
+            </div>
+
+
+            <div class="law-content">
+
+                <h3>
+                    O que mudou?
+                </h3>
+
+                <p>
+                    A Lei nº 14.811, de 12 de janeiro de 2024,
+                    acrescentou ao Código Penal o crime de
+                    intimidação sistemática e sua modalidade virtual.
+                </p>
+
+                <ul class="law-list">
+
+                    <li>
+                        Bullying passou a ser previsto no art. 146-A.
+                    </li>
+
+                    <li>
+                        O cyberbullying é definido como intimidação
+                        sistemática realizada por meios digitais.
+                    </li>
+
+                    <li>
+                        A prática pode ocorrer por redes sociais,
+                        aplicativos, jogos online e outros ambientes digitais.
+                    </li>
+
+                    <li>
+                        A pena prevista para cyberbullying é de
+                        2 a 4 anos de reclusão e multa, quando não
+                        houver crime mais grave.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     AJUDA
+========================================================= -->
+
+<section class="help" id="ajuda">
+
+    <div class="container">
+
+        <div class="help-box reveal">
+
+            <div class="eyebrow">
+                06 • Você não está sozinho
+            </div>
+
+            <h2>
+                Se isso está acontecendo com você, procure ajuda.
+            </h2>
+
+            <p>
+                Falar sobre o problema não é fraqueza.
+                Conte o que está acontecendo para alguém em quem
+                você confia e procure apoio.
+            </p>
+
+
+            <div class="help-grid">
+
+                <div class="help-card">
+
+                    <strong>
+                        🏫 Escola
+                    </strong>
+
+                    <span>
+                        Procure professores, coordenação,
+                        orientação ou direção.
+                    </span>
+
+                </div>
+
+
+                <div class="help-card">
+
+                    <strong>
+                        👨‍👩‍👧 Família
+                    </strong>
+
+                    <span>
+                        Converse com seus pais ou outro adulto
+                        responsável de confiança.
+                    </span>
+
+                </div>
+
+
+                <div class="help-card">
+
+                    <strong>
+                        🌐 SaferNet Brasil
+                    </strong>
+
+                    <span>
+                        Procure orientação especializada
+                        sobre segurança e violência digital.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     REFERÊNCIAS
+========================================================= -->
+
+<section class="references">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                Fontes
+            </div>
+
+            <h2>
+                Referências
+            </h2>
+
+        </div>
+
+
+        <ol>
+
+            <li>
+                BRASIL. Lei nº 14.811, de 12 de janeiro de 2024.
+                Institui medidas de proteção à criança e ao adolescente
+                contra a violência nos estabelecimentos educacionais.
+                Disponível no Portal do Planalto.
+            </li>
+
+            <li>
+                BRASIL. Ministério da Justiça e Segurança Pública.
+                Legislações sobre segurança e direitos digitais.
+            </li>
+
+            <li>
+                BRASIL. Ministério da Educação.
+                Material educativo sobre bullying e convivência escolar.
+            </li>
+
+            <li>
+                SULER, John.
+                The Online Disinhibition Effect.
+                CyberPsychology & Behavior, 2004.
+            </li>
+
+        </ol>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <p>
+        <strong>Conexão Segura</strong>
+    </p>
+
+    <p>
+        Informação • Prevenção • Respeito • Acolhimento
+    </p>
+
+    <p>
+        © 2026 — Projeto de conscientização escolar
+    </p>
+
+</footer>
+
+
+<!-- BOTÃO VOLTAR AO TOPO -->
+
+<button
+    id="topButton"
+    aria-label="Voltar ao topo"
+>
+    ↑
+</button>
+
+
+<script>
+
+    /* =========================================================
+       ANIMAÇÃO AO ROLAR
+    ========================================================= */
+
+    const revealElements =
+        document.querySelectorAll(".reveal");
+
+    const observer =
+        new IntersectionObserver(
+
+            (entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+
+    /* =========================================================
+       BOTÃO VOLTAR AO TOPO
+    ========================================================= */
+
+    const topButton =
+        document.getElementById("topButton");
+
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 500) {
+
+            topButton.classList.add("visible");
+
+        } else {
+
+            topButton.classList.remove("visible");
+
+        }
+
+    });
+
+
+    topButton.addEventListener("click", () => {
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+    });
+
+
+    /* =========================================================
+       EFEITO PARALLAX LEVE NO HERO
+    ========================================================= */
+
+    const heroVisual =
+        document.querySelector(".hero-visual");
+
+
+    window.addEventListener("mousemove", (event) => {
+
+        if (window.innerWidth < 900) return;
+
+        const x =
+            (event.clientX / window.innerWidth - .5) * 8;
+
+        const y =
+            (event.clientY / window.innerHeight - .5) * 8;
+
+        heroVisual.style.transform =
+            `translate(${x}px, ${y}px)`;
+
+    });
+
+
+</script>
+
+</body>
+</html>
